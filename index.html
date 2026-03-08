@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="لوفيغ هومز - شركة رائدة في خدمات إقامة ورعاية الكلاب في هونغ كونغ. مرافق متكاملة مع غرف مُكيّفة، صالة حلاقة، ومناطق لعب داخلية وخارجية.">
+    <meta name="keywords" content="رعاية الكلاب, إقامة الكلاب, هونغ كونغ, خدمات بيطرية, تدريب الكلاب">
+    <meta name="author" content="Lofing Homes Hong Kong">
+    <title>لوفيغ هومز - رعاية وإقامة الكلاب المتميزة في هونغ كونغ</title>
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="لوفيغ هومز - رعاية وإقامة الكلاب المتميزة">
+    <meta property="og:description" content="منصة رقمية احترافية لخدمات إقامة ورعاية الكلاب في هونغ كونغ">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_SA">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .gallery-item {
+            aspect-ratio: 16/9;
+            height: auto;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .gallery-image {
+            height: 280px;
+            overflow: hidden;
+            background: var(--gradient-primary);
+        }
+        
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            display: block;
+        }
+        
+        .gallery-image i {
+            font-size: 4rem;
+            color: white;
+            opacity: 0.8;
+            transition: var(--transition);
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                max-width: 500px;
+            }
+            
+            .gallery-image {
+                height: 220px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery-grid {
+                gap: 1rem;
+                max-width: 400px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        /* Video Section Styles */
+        .about-video-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+            align-items: center;
+        }
+        
+        .video-container {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+        
+        .video-container:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+        
+        .video-container:hover .play-button {
+            transform: scale(1);
+        }
+        
+        .video-description {
+            padding: 2rem;
+        }
+        
+        .video-description h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .video-description p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+        }
+        
+        /* Highlight/playing effects for video description */
+        .video-description.highlight {
+            transform: scale(1.02);
+            background: rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+        .video-description.playing {
+            box-shadow: 0 0 20px var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        @media (max-width: 768px) {
+            .about-video-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .video-description {
+                padding: 1rem;
+                text-align: center;
+            }
+            
+            .video-description h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-paw paw-1">🐾</div>
+        <div class="floating-paw paw-2">🐾</div>
+        <div class="floating-paw paw-3">🐾</div>
+        <div class="floating-bone bone-1">🦴</div>
+        <div class="floating-bone bone-2">🦴</div>
+        <div class="floating-heart heart-1">❤️</div>
+        <div class="floating-heart heart-2">❤️</div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="paw-loader">
+                <i class="fas fa-paw"></i>
+            </div>
+            <p>جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-paw logo-icon"></i>
+                <span class="logo-text">لوفيغ هومز</span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">الرئيسية</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">لمحة عنا</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">خدماتنا</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#facilities" class="nav-link">مرافقنا</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#packages" class="nav-link">الباقات</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#gallery" class="nav-link">معرض الصور</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#team" class="nav-link">طاقم العمل</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">اتصل بنا</a>
+                </li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="language-toggle" id="languageToggle">
+                    <button class="lang-btn" data-lang="ar">العربية</button>
+                    <button class="lang-btn" data-lang="en">English</button>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title animate-fade-in">
+                    <span class="title-highlight">لوفيغ هومز</span>
+                    <br>بيت ثاني لكلبك
+                </h1>
+                <p class="hero-subtitle animate-slide-up">
+                    نقدم أفضل خدمات الإقامة والرعاية للكلاب في هونغ كونغ
+                    <br>مع مرافق متكاملة وفريق متخصص لرعاية أصدقائك الفُرَّاد
+                </p>
+                <div class="hero-buttons animate-slide-up-delay">
+                    <a href="#services" class="btn btn-primary">
+                        <i class="fas fa-bone"></i>
+                        <span class="btn-text">استكشف خدماتنا</span>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="btn-text">احجز الآن</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image animate-float">
+                <div class="hero-image-container">
+                    <div class="rotating-border"></div>
+                    <i class="fas fa-dog hero-dog-icon"></i>
+                    <div class="sparkles">
+                        <div class="sparkle sparkle-1">✨</div>
+                        <div class="sparkle sparkle-2">✨</div>
+                        <div class="sparkle sparkle-3">✨</div>
+                        <div class="sparkle sparkle-4">✨</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+<section id="about" class="about">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">لمحة عنا</h2>
+            <p class="section-subtitle">اكتشف عالم لوفيغ هومز من خلال الفيديو</p>
+        </div>
+
+        <div class="about-video-section">
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video width="100%" height="auto" controls>
+                        <source src="images/activity.mp4" type="video/mp4">
+                        متصفحك لا يدعم تشغيل الفيديو
+                    </video>
+                </div>
+            </div>
+
+            <div class="video-description">
+                <h3>مرحباً بك في لوفيغ هومز</h3>
+                <p>
+                    في لوفيغ هومز، نحن نقدم بيئة آمنة ومريحة للكلاب أثناء غياب أصحابها. 
+                    فريقنا من المتخصصين المدربين يضمن حصول كل كلب على الرعاية الفردية والاهتمام 
+                    الذي يستحقه.
+                </p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>آمنة 100%</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-heart"></i>
+                        <span>رعاية على مدار الساعة</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-award"></i>
+                        <span>شهادات معتمدة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-stats">
+            <div class="stat-item">
+                <div class="stat-number" data-target="500">0</div>
+                <div class="stat-label">كلب سعيد</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="10">0</div>
+                <div class="stat-label">سنوات خبرة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="24">0</div>
+                <div class="stat-label">خدمة 24/7</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">خدماتنا</h2>
+                <p class="section-subtitle">مجموعة شاملة من الخدمات المتخصصة لرعاية كلبك</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="icon-bg"></div>
+                        <i class="fas fa-home"></i>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <h3>إقامة متميزة</h3>
+                    <p>غرف مُكيّفة مع تدفئة وتبريد تحت الأرضية لضمان راحة الكلاب في جميع الفصول</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> غرف فردية ومجموعات</li>
+                        <li><i class="fas fa-check"></i> مراقبة على مدار الساعة</li>
+                        <li><i class="fas fa-check"></i> تنظيف يومي</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="icon-bg"></div>
+                        <i class="fas fa-cut"></i>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <h3>صالة الحلاقة</h3>
+                    <p>خدمات تجميل وعناية شاملة بأحدث المعدات ومنتجات عالية الجودة</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> قص وتشذيب</li>
+                        <li><i class="fas fa-check"></i> استحمام وتنظيف</li>
+                        <li><i class="fas fa-check"></i> تقليم الأظافر</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="icon-bg"></div>
+                        <i class="fas fa-gamepad"></i>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <h3>مناطق اللعب</h3>
+                    <p>مساحات داخلية وخارجية آمنة للعب والتمارين تحت إشراف متخصص</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> ملعب داخلي</li>
+                        <li><i class="fas fa-check"></i> حديقة خارجية</li>
+                        <li><i class="fas fa-check"></i> ألعاب تفاعلية</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="icon-bg"></div>
+                        <i class="fas fa-stethoscope"></i>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <h3>خدمات بيطرية</h3>
+                    <p>رعاية صحية على مدار الساعة مع طبيب بيطري متخصص</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> فحوصات دورية</li>
+                        <li><i class="fas fa-check"></i> طوارئ 24/7</li>
+                        <li><i class="fas fa-check"></i> تطعيمات وتسجيل</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="icon-bg"></div>
+                        <i class="fas fa-graduation-cap"></i>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <h3>تدريب سلوكي</h3>
+                    <p>برامج تدريبية متخصصة لتطوير سلوك الكلاب وتدريبها</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> تدريب أساسي</li>
+                        <li><i class="fas fa-check"></i> تصحيح السلوك</li>
+                        <li><i class="fas fa-check"></i> تدريب متقدم</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <div class="icon-bg"></div>
+                        <i class="fas fa-car"></i>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <h3>خدمات النقل</h3>
+                    <p>خدمة نقل آمنة ومريحة للكلاب من وإلى المنزل</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> نقل مُكيّف</li>
+                        <li><i class="fas fa-check"></i> سيارات مجهزة</li>
+                        <li><i class="fas fa-check"></i> سائقون مدربون</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="facilities">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">مرافقنا</h2>
+                <p class="section-subtitle">أحدث المرافق المجهزة بأعلى معايير الرعاية</p>
+            </div>
+            
+            <div class="facilities-showcase">
+                <div class="facility-item">
+                    <div class="facility-image">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <div class="facility-info">
+                        <h3>تدفئة وتبريد تحت الأرضية</h3>
+                        <p>نظام متقدم للتحكم في درجة الحرارة يضمن راحة الكلاب في جميع الظروف الجوية</p>
+                    </div>
+                </div>
+                
+                <div class="facility-item">
+                    <div class="facility-image">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="facility-info">
+                        <h3>نظام مراقبة 24/7</h3>
+                        <p>كاميرات مراقبة عالية الجودة مع فريق متخصص لمراقبة الكلاب على مدار الساعة</p>
+                    </div>
+                </div>
+                
+                <div class="facility-item">
+                    <div class="facility-image">
+                        <i class="fas fa-shower"></i>
+                    </div>
+                    <div class="facility-info">
+                        <h3>صالة حلاقة متكاملة</h3>
+                        <p>مجهزة بأحدث معدات التجميل والتنظيف مع منتجات آمنة وصديقة للبيئة</p>
+                    </div>
+                </div>
+                
+                <div class="facility-item">
+                    <div class="facility-image">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="facility-info">
+                        <h3>حديقة خارجية آمنة</h3>
+                        <p>مساحة خضراء واسعة محيطة بسياج آمن للعب والتمارين في الهواء الطلق</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="packages">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">باقاتنا</h2>
+                <p class="section-subtitle">اختر الباقة الأنسب لاحتياجات كلبك</p>
+            </div>
+            
+            <div class="packages-grid">
+                <div class="package-card basic">
+                    <div class="package-header">
+                        <h3>باقة كلاسيك</h3>
+                        <div class="package-price">
+                            <span class="currency">HKD</span>
+                            <span class="amount">150</span>
+                            <span class="period">/ يوم</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> إقامة في غرف مشتركة</li>
+                            <li><i class="fas fa-check"></i> وجبتان يومياً</li>
+                            <li><i class="fas fa-check"></i> لعب يومي في الحديقة</li>
+                            <li><i class="fas fa-check"></i> مراقبة أساسية</li>
+                            <li><i class="fas fa-check"></i> تنظيف يومي</li>
+                            <li class="not-included"><i class="fas fa-times"></i> جلسة حلاقة</li>
+                            <li class="not-included"><i class="fas fa-times"></i> تدريب خاص</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline" onclick="selectPackage('classic')">اختر الباقة</button>
+                </div>
+                
+                <div class="package-card premium featured">
+                    <div class="package-badge">الأكثر شعبية</div>
+                    <div class="package-header">
+                        <h3>باقة مميزة</h3>
+                        <div class="package-price">
+                            <span class="currency">HKD</span>
+                            <span class="amount">250</span>
+                            <span class="period">/ يوم</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> إقامة في غرف فردية</li>
+                            <li><i class="fas fa-check"></i> 3 وجبات متوازنة</li>
+                            <li><i class="fas fa-check"></i> لعب وتدريب يومي</li>
+                            <li><i class="fas fa-check"></i> مراقبة متقدمة</li>
+                            <li><i class="fas fa-check"></i> جلسة حلاقة واحدة</li>
+                            <li><i class="fas fa-check"></i> تحديثات يومية للمالك</li>
+                            <li class="not-included"><i class="fas fa-times"></i> تدريب خاص مكثف</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="selectPackage('premium')">اختر الباقة</button>
+                </div>
+                
+                <div class="package-card vip">
+                    <div class="package-header">
+                        <h3>باقة VIP</h3>
+                        <div class="package-price">
+                            <span class="currency">HKD</span>
+                            <span class="amount">400</span>
+                            <span class="period">/ يوم</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> جناح VIP خاص</li>
+                            <li><i class="fas fa-check"></i> وجبات مخصصة</li>
+                            <li><i class="fas fa-check"></i> لعب وتدريب غير محدود</li>
+                            <li><i class="fas fa-check"></i> مراقبة شخصية</li>
+                            <li><i class="fas fa-check"></i> جلسات حلاقة يومية</li>
+                            <li><i class="fas fa-check"></i> تدريب خاص مكثف</li>
+                            <li><i class="fas fa-check"></i> خدمة نقل مجانية</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline" onclick="selectPackage('vip')">اختر الباقة</button>
+                </div>
+            </div>
+        </div>
+    <!-- Gallery Section -->
+<section id="gallery" class="gallery">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">معرض الصور</h2>
+            <p class="section-subtitle">لحظات سعيدة لأصدقائنا الفُرَّاد</p>
+        </div>
+        
+        <div class="gallery-grid">
+
+            <!-- الغرف المريحة -->
+            <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="images/rooms.png" alt="غرف مريحة" loading="lazy">
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>غرف مريحة</h4>
+                        <p>مساحات نظيفة ومريحة للراحة والنوم</p>
+                    </div>
+                </div>
+                
+            <!-- فريق الرعاية -->
+            <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="images/teams.png" alt="فريق الرعاية" loading="lazy">
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>فريق الرعاية</h4>
+                        <p>متخصصون محبون للحيوانات</p>
+                    </div>
+                </div>
+                
+            <!-- جلسات التجميل -->
+            <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="images/grooming.png" alt="جلسات التجميل" loading="lazy">
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>جلسات التجميل</h4>
+                        <p>عناية شاملة في صالة الحلاقة المتكاملة</p>
+                    </div>
+                </div>
+                
+            <!-- لحظات اللعب -->
+            <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="images/play.png" alt="لحظات اللعب" loading="lazy">
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>لحظات اللعب الممتعة</h4>
+                        <p>الكلاب تستمتع بأوقاتها في حديقتنا الخارجية</p>
+                    </div>
+                </div>
+    </div>
+</section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">طاقم العمل</h2>
+                <p class="section-subtitle">نلتقي بفريقنا من المتخصصين المحبين للحيوانات</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3>أحمد محمد</h3>
+                        <p class="member-position">المدير العام</p>
+                        <p class="member-description">خبرة تزيد عن 15 عاماً في إدارة مرافق رعاية الحيوانات</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">إدارة</span>
+                            <span class="skill-tag">تخطيط</span>
+                            <span class="skill-tag">رعاية</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3>د. سارة أحمد</h3>
+                        <p class="member-position">طبيبة بيطرية</p>
+                        <p class="member-description">طبيبة بيطرية معتمدة متخصصة في رعاية الكلاب</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">طب بيطري</span>
+                            <span class="skill-tag">طوارئ</span>
+                            <span class="skill-tag">تطعيمات</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3>خالد علي</h3>
+                        <p class="member-position">مدرب سلوكي</p>
+                        <p class="member-description">خبير في تدريب الكلاب وتعديل السلوك</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">تدريب</span>
+                            <span class="skill-tag">سلوك</span>
+                            <span class="skill-tag">تواصل</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3>منى حسن</h3>
+                        <p class="member-position">مجمّلة متخصصة</p>
+                        <p class="member-description">خبيرة في تجميل والعناية بالكلاب</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">تجميل</span>
+                            <span class="skill-tag">عناية</span>
+                            <span class="skill-tag">صحة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3>فاطمة سالم</h3>
+                        <p class="member-position">أخصائية رعاية</p>
+                        <p class="member-description">متخصصة في الرعاية اليومية والمراقبة</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">رعاية</span>
+                            <span class="skill-tag">مراقبة</span>
+                            <span class="skill-tag">تغذية</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3>عمر خالد</h3>
+                        <p class="member-position">سائق نقل</p>
+                        <p class="member-description">مسؤول عن نقل الكلاب بأمان وراحة</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">نقل</span>
+                            <span class="skill-tag">سلامة</span>
+                            <span class="skill-tag">راحة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-cta">
+                <p>انضم إلى فريقنا المحب للحيوانات</p>
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    <span class="btn-text">تواصل معنا</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">اتصل بنا</h2>
+                <p class="section-subtitle">نحن هنا للإجابة على جميع استفساراتك</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>عنواننا</h4>
+                            <p>شارع النخيل، منطقة تسيم شا تسوي<br>هونغ كونغ</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>اتصل بنا</h4>
+                            <p dir="ltr">+852 1234 5678</p>
+                            <p dir="ltr">+852 8765 4321</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@woofinghomes.hk</p>
+                            <p>booking@woofinghomes.hk</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>ساعات العمل</h4>
+                            <p>الأحد - الخميس: 8:00 ص - 8:00 م</p>
+                            <p>الجمعة - السبت: 8:00 ص - 10:00 م</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">الاسم الكامل *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="package">الباقة المطلوبة *</label>
+                                <select id="package" name="package" required>
+                                    <option value="">اختر الباقة</option>
+                                    <option value="classic">كلاسيك - HKD 150/يوم</option>
+                                    <option value="premium">مميزة - HKD 250/يوم</option>
+                                    <option value="vip">VIP - HKD 400/يوم</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkin">تاريخ الوصول *</label>
+                                <input type="date" id="checkin" name="checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout">تاريخ المغادرة *</label>
+                                <input type="date" id="checkout" name="checkout" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dogName">اسم الكلب *</label>
+                            <input type="text" id="dogName" name="dogName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dogBreed">سلالة الكلب *</label>
+                            <input type="text" id="dogBreed" name="dogBreed" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dogAge">عمر الكلب *</label>
+                            <input type="text" id="dogAge" name="dogAge" placeholder="مثال: سنتان" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">ملاحظات إضافية</label>
+                            <textarea id="message" name="message" rows="4" placeholder="أي معلومات إضافية عن كلبك أو متطلبات خاصة..."></textarea>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">أوافق على الشروط والأحكام وأقر بصحة المعلومات المقدمة</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-calendar-check"></i>
+                            إرسال طلب الحجز
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        <span>وفينغ هومز</span>
+                    </div>
+                    <p>نحن نقدم أفضل خدمات الرعاية والإقامة للكلاب في هونغ كونغ مع فريق متخصص ومرافق متكاملة.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">لمحة عنا</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#packages">باقاتنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#services">إقامة متميزة</a></li>
+                        <li><a href="#services">صالة الحلاقة</a></li>
+                        <li><a href="#services">تدريب سلوكي</a></li>
+                        <li><a href="#services">خدمات بيطرية</a></li>
+                        <li><a href="#services">خدمات النقل</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>النشرة البريدية</h4>
+                    <p>اشترك للحصول على آخر العروض والأخبار</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 وفينغ هومز. جميع الحقوق محفوظة.</p>
+                <p>صُمم بـ <i class="fas fa-heart"></i> في هونغ كونغ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
